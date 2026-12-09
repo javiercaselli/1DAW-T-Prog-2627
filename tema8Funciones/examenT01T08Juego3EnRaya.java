@@ -2,7 +2,7 @@ package tema8Funciones;
 
 import java.util.Random;
 
-public class examenT01T08Juego3EnRaya {
+public class ExamenT01T08Juego3EnRaya {
 
     /**
      * 
