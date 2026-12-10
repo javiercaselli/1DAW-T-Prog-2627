@@ -10,6 +10,10 @@ public class ExamenT01T08CuatroEsquinas {
     public static char ORDENADOR = 'X';
     public static char HUMANO = 'O';
 
+    /**
+     * Inicializa un array bidimensional del tamaño de la constante para implementar el tablero, con todas las posiciones libres.
+     * @return el tablero.
+     */
     public static char[][] crearTablero() {
         // Variable de retorno
         char[][] tablero = new char[SIZE][SIZE];
@@ -22,6 +26,13 @@ public class ExamenT01T08CuatroEsquinas {
         return tablero;
     }
 
+    /**
+     * Método para elegir casilla del tablero, comprobando que sea válida.
+     * @param tablero Array que implementa el tablero.
+     * @param ficha Ficha del jugador que hace la jugada actual (Odenador o humano)
+     * @param sc Scanner para pedir datos por teclado.
+     * @return Array de enteros tamaño 2 con la casilla seleccionada.
+     */
     public static int[] elegirCasilla(char[][] tablero, char ficha, Scanner sc) {
         // Variables
         int fila, col;
@@ -39,7 +50,7 @@ public class ExamenT01T08CuatroEsquinas {
             while (true) {
                 System.out.print("Tu turno (O). Introduce fila: ");
                 fila = sc.nextInt() - 1;
-                System.out.println("Introduce columna: ");
+                System.out.print("Introduce columna: ");
                 col = sc.nextInt() - 1;
                 if (fila < 0 || fila >= SIZE || col < 0 || col >= SIZE) {
                     System.out.println("Fila y columna deben estar entre 1 y 4");
@@ -59,6 +70,11 @@ public class ExamenT01T08CuatroEsquinas {
         return casilla;
     }
 
+    /**
+     * Imprime el tablero por pantalla.
+     * 
+     * @param tablero el tablero.
+     */
     public static void mostrarTablero(char[][] tablero) {
         System.out.println("     1  2  3  4");
         System.out.println("    -----------");
@@ -72,6 +88,12 @@ public class ExamenT01T08CuatroEsquinas {
         }
     }
 
+    /**
+     * Comprueba la condición de victoria del juego
+     * @param tablero Array con el tablero
+     * @param ficha Ficha del jugador que ha colocado el último
+     * @return Verdadero si se cumple la condición de victoria, falso en otro caso.
+     */
     private static boolean hayCuadrado(char[][] tablero, char ficha) {
         // Desde cada esquina superior izquierda miramos una fila abajo, una columa a la derecha, y ambos a la vez (diagonal)
         for (int fila = 0; fila < tablero.length - 1; fila++) {
