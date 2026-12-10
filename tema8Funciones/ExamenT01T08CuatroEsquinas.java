@@ -72,9 +72,20 @@ public class ExamenT01T08CuatroEsquinas {
         }
     }
 
-    private static boolean hayCuadrado(char[][] tablero) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'hayCuadrado'");
+    private static boolean hayCuadrado(char[][] tablero, char ficha) {
+        // Desde cada esquina superior izquierda miramos una fila abajo, una columa a la derecha, y ambos a la vez (diagonal)
+        for (int fila = 0; fila < tablero.length - 1; fila++) {
+            for (int col = 0; col < tablero[0].length -1; col++) {
+                char casillaActual = tablero[fila][col];
+                char casillaALaDerecha = tablero[fila][col + 1];
+                char casillaDebajo = tablero[fila + 1][col];
+                char casillaAbajoDerecha = tablero[fila +1][col + 1];
+                if (casillaActual == ficha && casillaALaDerecha == ficha && casillaDebajo == ficha && casillaAbajoDerecha == ficha) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
   
@@ -95,23 +106,20 @@ public class ExamenT01T08CuatroEsquinas {
             int col = casilla[1];
             tablero[fila][col] = ficha;
             mostrarTablero(tablero);
-            if (hayCuadrado(tablero)) {
+            if (hayCuadrado(tablero, ficha)) {
                 if (ficha == ORDENADOR) {
                     System.out.println("Gana el ordenador");
                 } else {
                     System.out.println("¡Has ganado!");
                 }
+                return;
                 // Informar de victoria con operador ternario
                 //System.out.println(ficha == ORDENADOR ? "Gana el ordenador" : "¡Has ganado!");
             }
 
             ficha = (ficha==ORDENADOR) ? HUMANO : ORDENADOR;
         }
+
+        sc.close();
     }
-
-
-
-
-
-
 }
