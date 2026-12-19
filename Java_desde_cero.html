@@ -1,0 +1,669 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java desde cero · 1.º DAW</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:#f6f8fb;color:#21374d;font:17px/1.65 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px}header,section{padding:clamp(18px,5vw,56px);background:white;margin-bottom:26px;border-radius:20px;border:1px solid #e0e7ed}header{background:#102b41;color:#f6fbff}header p{color:#dce7ef}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(38px,6vw,65px);margin:18px 0}h2{font-size:clamp(30px,5vw,43px);margin:10px 0 32px}h3{margin:40px 0 14px;font-size:25px}small,.top{color:#08746b;font-weight:750;letter-spacing:.07em;font-size:13px}header small,nav b{color:#67dfce}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:7px;margin-top:25px}nav a{display:flex;gap:12px;padding:12px 14px;background:#1e4058;color:white;border-radius:7px;text-decoration:none;font-size:15px}nav a:hover{background:#116360}p code,aside code{background:#e8f2f4;color:#164e58;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}code{font: .91em/1.6 ui-monospace,Menlo,Consolas,monospace}.code{margin:24px 0;background:#122b40;color:#eff7ff;border-radius:11px;overflow:hidden}.cap{background:#1d4058;color:#b1e6e2;padding:10px 18px;font-size:14px;overflow-wrap:anywhere}pre{margin:0;padding:19px;overflow:auto;font-size:16px}.key{color:#8ed7ff}.str{color:#ffdc95}.comment{color:#a7d6c3}.tbl,figure{overflow:auto;margin:22px 0}svg{display:block;width:100%;height:auto;min-width:540px}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:10px 13px;text-align:left;border-bottom:1px solid #dae3ed}th{background:#1d4058;color:white}tr:nth-child(odd){background:#f2f7fb}aside{background:#e1f6ef;border-left:4px solid #158375;padding:18px;margin:22px 0}summary{cursor:pointer;color:#12695d;font-weight:700;padding:16px;background:#e6f5f1;border-radius:9px}details{margin:28px 0}.top{text-decoration:none} @media(max-width:600px){main{padding:6px}body{font-size:16px}nav{grid-template-columns:1fr}pre{font-size:14px}}@media print{body,main,header,section{background:white!important;color:black!important;margin:0;padding:0;border:none}header p,nav a,nav b,header small{color:black}section{break-before:page}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.code,.cap,pre span{color:black!important;background:white}h2,h3,.cap{break-after:avoid}.top{display:none}figure,tr{break-inside:avoid}}
+</style><main><header id="inicio"><small>PROGRAMACIÓN &nbsp; / &nbsp; 1.º DAW &nbsp; / &nbsp; JAVA 17+</small><h1>Java desde cero</h1><p>Repaso de Navidad · 10 temas y un reto de consola</p><p>Reserva 45–60 minutos por sesión. Dedica 10 minutos a predecir la salida, 15 a escribir y variar el ejemplo y el resto a resolver los dos ejercicios desde un archivo vacío. En los temas 9 y 10 puedes repartir el trabajo en dos días. Deja 90 minutos para el reto final.</p><p><strong>Cómo comprobar tu progreso.</strong> Anota la entrada, la salida que esperas y la que obtienes. Si necesitas la solución, localiza la primera diferencia, ciérrala y vuelve a escribir esa parte. Al día siguiente cambia un dato límite y explica el resultado en voz alta.</p><p><strong>Ruta de recuperación.</strong> Si te cuesta empezar, sigue los temas en orden. Si ya escribes programas sencillos, intenta primero Cambio, Media e Intercambio. Si salen sin ayuda, continúa con el teclado. Antes del reto, comprueba que sabes repetir una lectura incorrecta, recorrer una matriz rectangular y escribir una función que devuelva un booleano.</p><nav><a href="#t01"><b>01</b>Primer programa y algoritmos</a><a href="#t02"><b>02</b>Tipos de datos y expresiones</a><a href="#t03"><b>03</b>Variables, constantes y operadores</a><a href="#t04"><b>04</b>Entrada por teclado</a><a href="#t05"><b>05</b>Salida, formato y color</a><a href="#t06"><b>06</b>Elegir un camino</a><a href="#t07"><b>07</b>Bucles y trazas</a><a href="#t08"><b>08</b>Recuperarse de una entrada incorrecta</a><a href="#t09"><b>09</b>Arrays y matrices</a><a href="#t10"><b>10</b>Funciones estáticas y bibliotecas</a><a href="#t11"><b>11</b>Reto final · Las últimas plazas</a></nav></header><section id="t01"><small>JAVA &nbsp; / &nbsp; 01</small><h2>Primer programa y algoritmos</h2><p>Una cafetería vende bocadillos a 3 € y agua a 1 €. Pides dos bocadillos y un agua. Antes de escribir código, anota qué datos conoces, qué operación harías y qué debería aparecer en pantalla.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="118" viewBox="0 0 744 118"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><text x="126" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Entrada</text><rect x="24.5" y="48" width="203" height="48" rx="9" fill="#d9f4ed"/><text x="126" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">2 bocadillos y 1 agua</text><path d="M228 72 h37" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="372" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Proceso</text><rect x="270.5" y="48" width="203" height="48" rx="9" fill="#e4ecfc"/><text x="372" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">2 × 3 + 1</text><path d="M474 72 h37" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="618" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Salida</text><rect x="516.5" y="48" width="203" height="48" rx="9" fill="#d9f4ed"/><text x="618" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">7 €</text></svg></figure><p>Un <strong>algoritmo</strong> es una secuencia finita y ordenada de pasos para resolver un problema. Un programa expresa esos pasos en un lenguaje que el ordenador puede ejecutar. En este curso, la consola será el lugar donde escribes datos y lees resultados.</p><h3>Prepara el entorno</h3><p>Usa el JDK del aula, versión 17 o posterior. El JDK incluye el compilador y las herramientas para ejecutar Java. Si ya tienes un proyecto en el IDE, crea un archivo llamado <code>Pedido.java</code> en la carpeta de código fuente. Para estos primeros ejemplos deja el paquete sin nombre. Guarda en UTF-8 y respeta las mayúsculas.</p><div class="code"><div class="cap">ejemplos/Pedido.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Pedido {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="comment">// Primero se calcula la expresión entre paréntesis.</span>
+        System.out.println(<span class="str">&quot;Total del pedido&quot;</span>);
+        System.out.println((2 * 3 + 1) + <span class="str">&quot; €&quot;</span>);
+    }
+}</code></pre></div><p>Lee el programa de fuera hacia dentro. <code>public class Pedido</code> da nombre al contenedor del código. <code>main</code> es el punto de entrada. Por ahora copia su cabecera completa. <code>static</code> permitirá ejecutar nuestras funciones sin crear objetos propios. Las llaves delimitan bloques. Cada instrucción de este ejemplo termina en punto y coma. Java ignora el comentario desde <code>//</code> hasta el final de la línea.</p><p>En el IDE, pulsa el botón de ejecución junto a <code>main</code>. En una terminal, sitúate en la carpeta del archivo y escribe estas órdenes, una por línea.</p><div class="code"><div class="cap">Terminal</div><pre><code>javac -version
+javac -encoding UTF-8 Pedido.java
+java Pedido</code></pre></div><p><code>javac</code> comprueba la sintaxis y genera <code>Pedido.class</code>. La máquina virtual de Java ejecuta ese código con <code>java Pedido</code>. Si cambias el fuente, vuelve a compilar. El resultado esperado es el siguiente.</p><div class="code"><div class="cap">Consola</div><pre><code>Total del pedido
+7 €</code></pre></div><h3>Aprende a localizar un fallo</h3><p>Quita un punto y coma y compila. Lee el primer error, mira la línea indicada y la anterior. Repón el signo. Ahora sustituye el primer 2 por un 3. Compila bien, pero cobra 10 €. Es un error de lógica. Una prueba con respuesta conocida permite detectarlo.</p><aside>Antes de ejecutar cualquier ejemplo, escribe tu predicción. Si falla, señala la primera instrucción en la que tu predicción y el resultado se separan.</aside><h3>Ahora te toca</h3><p><strong>1. Cartel</strong> · Muestra «Aula 1» y debajo «12 plazas». Calcula las plazas como tres filas de cuatro asientos.</p><p><strong>2. Cambio</strong> · Pagas con 20 € el pedido inicial. Imprime el cambio calculado en una línea. Después cambia el número de aguas a dos. Debes obtener 13 € y después 12 €.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Cartel.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Cartel {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.println(<span class="str">&quot;Aula 1&quot;</span>);
+        System.out.println((3 * 4) + <span class="str">&quot; plazas&quot;</span>);
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Cambio.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Cambio {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.println((20 - (2 * 3 + 1)) + <span class="str">&quot; €&quot;</span>);
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t02"><small>JAVA &nbsp; / &nbsp; 02</small><h2>Tipos de datos y expresiones</h2><p>¿Guardarías el código postal 04001 como un número? Si desaparece el cero inicial cambia el dato. Elige el tipo según lo que necesitas hacer con el valor. Un <strong>literal</strong> es un valor escrito directamente en el código.</p><div class="tbl"><table><tr><th>Tipo</th><th>Qué representa</th><th>Ejemplo</th></tr><tr><td>byte, short</td><td>Enteros de 8 y 16 bits con signo</td><td>100, 20000</td></tr><tr><td>int</td><td>Entero habitual de 32 bits</td><td>250000</td></tr><tr><td>long</td><td>Entero de 64 bits</td><td>5000000000L</td></tr><tr><td>float</td><td>Decimal aproximado de 32 bits</td><td>2.5f</td></tr><tr><td>double</td><td>Decimal aproximado de 64 bits</td><td>2.5</td></tr><tr><td>char</td><td>Una unidad de código UTF-16</td><td>&#x27;A&#x27;</td></tr><tr><td>boolean</td><td>Valor lógico</td><td>true, false</td></tr><tr><td>String</td><td>Cadena de texto</td><td>&quot;04001&quot;</td></tr></table></div><p>Los ocho tipos primitivos incluyen <code>byte</code> y <code>short</code> por separado. <code>String</code> es un tipo de referencia que usaremos como texto. Las comillas simples y dobles cumplen funciones distintas. <code>&#x27;7&#x27;</code> es un carácter, <code>&quot;7&quot;</code> es texto y <code>7</code> es un entero.</p><h3>Repartir sin perder la parte decimal</h3><div class="code"><div class="cap">ejemplos/Reparto.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Reparto {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.println(11 / 4);
+        System.out.println(11 % 4);
+        System.out.println(11 / 4.0);
+        System.out.println(<span class="str">&quot;Total &quot;</span> + 2 + 3);
+        System.out.println(<span class="str">&quot;Total &quot;</span> + (2 + 3));
+    }
+}</code></pre></div><p>La división de dos enteros descarta la parte fraccionaria hacia cero. En el reparto salen 2 para cada uno y sobran 3. El operador <code>%</code> calcula ese resto. Con un operando decimal se obtiene 2.75. El operador <code>+</code> concatena si interviene texto. Las dos últimas líneas muestran «Total 23» y «Total 5».</p><p>Multiplicación, división y resto se evalúan antes que suma y resta. A igual prioridad, estas operaciones se agrupan de izquierda a derecha. Usa paréntesis para que otra persona entienda tu intención. En el código Java el separador decimal es el punto.</p><aside>Comprueba qué imprime <code>0.1 + 0.2</code>. Muchos decimales se almacenan de forma aproximada. En los ejercicios de dinero exacto puedes trabajar con céntimos enteros.</aside><h3>Ahora te toca</h3><p><strong>1. Minutos</strong> · Convierte 137 minutos en horas y minutos usando división y resto. Comprueba también 59 y 60.</p><p><strong>2. Media</strong> · Calcula la media de 5, 6 y 9. Predice qué cambia al dividir entre 3 en lugar de 3.0.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Minutos.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Minutos {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.println((137 / 60) + <span class="str">&quot; h &quot;</span> + (137 % 60) + <span class="str">&quot; min&quot;</span>);
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Media.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Media {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.println((5 + 6 + 9) / 3.0);
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t03"><small>JAVA &nbsp; / &nbsp; 03</small><h2>Variables, constantes y operadores</h2><p>Ahora cambia el precio de los bocadillos en todos los cálculos del primer programa. ¿Cuántas líneas tendrías que revisar? Un nombre permite identificar un dato y reutilizarlo.</p><div class="code"><div class="cap">ejemplos/Presupuesto.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Presupuesto {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">final</span> <span class="key">int</span> PRECIO = 3;
+        <span class="key">int</span> unidades = 4;
+        <span class="key">int</span> saldo = 20;
+        saldo = saldo - unidades * PRECIO;
+        unidades++;
+        saldo -= 2;
+        System.out.println(<span class="str">&quot;Unidades &quot;</span> + unidades);
+        System.out.println(<span class="str">&quot;Quedan &quot;</span> + saldo);
+    }
+}</code></pre></div><h3>Sigue los cambios a mano</h3><p>Se compran cuatro unidades y se recibe una de regalo. Después se pagan 2 € de transporte. La declaración <code>int saldo</code> reserva un nombre de tipo entero. Inicializarlo le da su primer valor. Al asignar, primero se evalúa la parte derecha con los valores anteriores y después se sustituye el valor de la izquierda.</p><div class="tbl"><table><tr><th>Paso</th><th>unidades</th><th>saldo</th></tr><tr><td>Inicio</td><td>4</td><td>20</td></tr><tr><td>Compra</td><td>4</td><td>8</td></tr><tr><td>Regalo</td><td>5</td><td>8</td></tr><tr><td>Transporte</td><td>5</td><td>6</td></tr></table></div><p><code>unidades++</code> suma uno y <code>unidades--</code> resta uno. <code>saldo -= 2</code> equivale aquí a <code>saldo = saldo - 2</code>. También existen <code>+=</code>, <code>*=</code> y <code>/=</code>. Las constantes declaradas con <code>final</code> solo se asignan una vez. Usa nombres como <code>precioUnitario</code> y <code>MAXIMO_INTENTOS</code>. Las variables locales necesitan un valor antes de leerlas y solo se usan dentro del bloque donde se declaran, desde su declaración.</p><h3>Convertir y comparar</h3><div class="code"><div class="cap">ejemplos/Conversion.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Conversion {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span> puntos = 11;
+        <span class="key">int</span> partidas = 4;
+        <span class="key">double</span> mal = puntos / partidas;
+        <span class="key">double</span> bien = (<span class="key">double</span>) puntos / partidas;
+        <span class="key">int</span> parteEntera = (<span class="key">int</span>) bien;
+        <span class="key">boolean</span> supera = bien &gt;= 2.5 &amp;&amp; partidas &gt; 0;
+        System.out.println(mal + <span class="str">&quot; &quot;</span> + bien + <span class="str">&quot; &quot;</span> + parteEntera);
+        System.out.println(supera);
+    }
+}</code></pre></div><p><code>mal</code> vale 2.0 porque la división entera ya ocurrió. El molde <code>(double)</code> convierte antes de dividir. Al convertir 2.75 a entero se pierde la fracción. Comprueba que el resultado cabe en el tipo elegido. Sumar 1 al máximo de <code>int</code> (2147483647) da un valor negativo por desbordamiento.</p><p>Las comparaciones <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code> producen un booleano. <code>&amp;&amp;</code> exige ambas condiciones, <code>||</code> al menos una y <code>!</code> invierte el resultado. Java deja de evaluar en cuanto conoce la respuesta. Así, <code>divisor != 0 &amp;&amp; total / divisor &gt; 2</code> protege la división entera.</p><h3>Ahora te toca</h3><p><strong>1. Intercambio</strong> · Intercambia dos enteros a y b que valen 8 y 3. Usa una variable auxiliar. ¿Qué valor perderías al empezar con a = b?</p><p><strong>2. Ocupacion</strong> · Hay 7 plazas ocupadas de 12. Calcula el porcentaje con decimales y comprueba si queda al menos una plaza.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Intercambio.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Intercambio {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span> a = 8, b = 3;
+        <span class="key">int</span> auxiliar = a;
+        a = b;
+        b = auxiliar;
+        System.out.println(a + <span class="str">&quot; &quot;</span> + b);
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Ocupacion.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Ocupacion {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">final</span> <span class="key">int</span> CAPACIDAD = 12;
+        <span class="key">int</span> ocupadas = 7;
+        <span class="key">double</span> porcentaje = 100.0 * ocupadas / CAPACIDAD;
+        System.out.println(porcentaje);
+        System.out.println(ocupadas &lt; CAPACIDAD);
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t04"><small>JAVA &nbsp; / &nbsp; 04</small><h2>Entrada por teclado</h2><p>El teclado envía texto. Si escribes 12, tu programa puede conservar esos dos caracteres o interpretarlos como un número. Vamos a resolver la misma tarea de dos formas. Introduce el nombre completo, la edad y la estatura, cada dato en una línea. Mostraremos la edad que tendrás dentro de un año.</p><h3>Leer líneas completas con BufferedReader</h3><div class="code"><div class="cap">ejemplos/FichaLineas.java</div><pre><code><span class="key">import</span> java.io.BufferedReader;
+<span class="key">import</span> java.io.InputStreamReader;
+<span class="key">import</span> java.io.IOException;
+
+<span class="key">public</span> <span class="key">class</span> FichaLineas {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) <span class="key">throws</span> IOException {
+        BufferedReader teclado = <span class="key">new</span> BufferedReader(<span class="key">new</span> InputStreamReader(System.in));
+        System.out.print(<span class="str">&quot;Nombre y apellidos &gt; &quot;</span>);
+        <span class="key">String</span> nombre = teclado.readLine();
+        System.out.print(<span class="str">&quot;Edad &gt; &quot;</span>);
+        <span class="key">int</span> edad = Integer.parseInt(teclado.readLine().trim());
+        System.out.print(<span class="str">&quot;Estatura en metros (punto) &gt; &quot;</span>);
+        <span class="key">double</span> altura = Double.parseDouble(teclado.readLine().trim());
+        System.out.println(nombre + <span class="str">&quot; &quot;</span> + (edad + 1) + <span class="str">&quot; &quot;</span> + altura);
+    }
+}</code></pre></div><p><code>System.in</code> es la entrada estándar. Copia la línea que prepara el lector una sola vez. <code>readLine()</code> devuelve la línea sin el salto final. Pulsar Intro sin escribir devuelve <code>&quot;&quot;</code>. Si se termina la entrada devuelve <code>null</code>. En los primeros ejemplos suponemos que se proporcionan todas las líneas.</p><p>Lee la expresión de la edad desde dentro hacia fuera. <code>trim()</code> retira espacios exteriores habituales. <code>Integer.parseInt</code> convierte el texto en un entero. Si escribes «18 años» la conversión falla. El añadido <code>throws IOException</code> en la cabecera deja pasar posibles fallos de lectura. En el tema 8 veremos cómo tratarlos con <code>catch</code>.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="118" viewBox="0 0 744 118"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><text x="126" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Línea leída</text><rect x="24.5" y="48" width="203" height="48" rx="9" fill="#d9f4ed"/><text x="126" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">&quot; 18 &quot;</text><path d="M228 72 h37" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="372" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Texto limpio</text><rect x="270.5" y="48" width="203" height="48" rx="9" fill="#e4ecfc"/><text x="372" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">trim() → &quot;18&quot;</text><path d="M474 72 h37" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="618" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Entero</text><rect x="516.5" y="48" width="203" height="48" rx="9" fill="#d9f4ed"/><text x="618" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">parseInt → 18</text></svg></figure><p>También existe <code>System.console().readLine()</code>. Muchos IDE no proporcionan consola de sistema y <code>System.console()</code> puede valer <code>null</code>. Por eso usamos el lector anterior. <code>readLine()</code> siempre se escribe con L mayúscula en estos dos casos.</p><h3>Leer por partes con Scanner</h3><div class="code"><div class="cap">ejemplos/FichaScanner.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+<span class="key">import</span> java.util.Locale;
+
+<span class="key">public</span> <span class="key">class</span> FichaScanner {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        teclado.useLocale(Locale.US);
+        System.out.print(<span class="str">&quot;Nombre y apellidos &gt; &quot;</span>);
+        <span class="key">String</span> nombre = teclado.nextLine();
+        System.out.print(<span class="str">&quot;Edad &gt; &quot;</span>);
+        <span class="key">int</span> edad = teclado.nextInt();
+        System.out.print(<span class="str">&quot;Estatura en metros (punto) &gt; &quot;</span>);
+        <span class="key">double</span> altura = teclado.nextDouble();
+        System.out.println(nombre + <span class="str">&quot; &quot;</span> + (edad + 1) + <span class="str">&quot; &quot;</span> + altura);
+    }
+}</code></pre></div><div class="tbl"><table><tr><th>Necesito</th><th>Scanner</th><th>A partir de una línea de texto s</th></tr><tr><td>Una palabra</td><td>next()</td><td>readLine() conserva la línea entera</td></tr><tr><td>Texto con espacios</td><td>nextLine()</td><td>Usar s directamente</td></tr><tr><td>Entero</td><td>nextInt()</td><td>Integer.parseInt(s.trim())</td></tr><tr><td>Entero largo</td><td>nextLong()</td><td>Long.parseLong(s.trim())</td></tr><tr><td>Decimal</td><td>nextDouble()</td><td>Double.parseDouble(s.trim())</td></tr><tr><td>Primer carácter</td><td>next().charAt(0)</td><td>s.charAt(0) si hay texto</td></tr></table></div><p><code>Scanner</code> separa los datos por espacios y saltos de línea de forma predeterminada. <code>next()</code> leería solo «Ana». La configuración regional afecta a <code>nextDouble()</code>. Fijamos <code>Locale.US</code> para introducir 1.72. Para trabajar con 1,72 usa <code>teclado.useLocale(Locale.forLanguageTag(&quot;es-ES&quot;))</code>. Los métodos <code>parseDouble</code> y <code>parseInt</code> siguen sus propias reglas, independientes de esa configuración.</p><h3>El nombre que parece desaparecer</h3><div class="code"><div class="cap">ejemplos/Salto.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Salto {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> edad = teclado.nextInt();
+        teclado.nextLine(); <span class="comment">// Descarta el resto de la línea de edad.</span>
+        <span class="key">String</span> nombre = teclado.nextLine();
+        System.out.println(edad + <span class="str">&quot; &quot;</span> + nombre);
+    }
+}</code></pre></div><p>Prueba a quitar la línea comentada. Tras leer 18, queda el salto de línea. El primer <code>nextLine()</code> recoge lo que queda hasta ese salto, en este caso una cadena vacía. Si tecleas «18 Ana Ruiz» en una sola línea, descartar el resto también elimina el nombre. Decide primero el formato de entrada.</p><aside>Una alternativa sencilla consiste en leer siempre con <code>nextLine()</code> y convertir con <code>Integer.parseInt</code> o <code>Double.parseDouble</code>. Usa un único lector para <code>System.in</code> durante el programa. Las instrucciones <code>new</code> de los ejemplos preparan herramientas de la biblioteca de Java. Todo nuestro código seguirá en funciones estáticas.</aside><h3>Ahora te toca</h3><p><strong>1. Inscripcion</strong> · Con Scanner, lee un número de dorsal y, en la línea siguiente, el nombre completo. Prueba con 42 y Luz del Río. Deben conservarse los espacios.</p><p><strong>2. Rectangulo</strong> · Con readLine(), lee base y altura decimales en líneas distintas. Muestra área y perímetro. Prueba con 2.5 y 4. Deben salir 10 y 13.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Inscripcion.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Inscripcion {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> dorsal = teclado.nextInt();
+        teclado.nextLine();
+        <span class="key">String</span> nombre = teclado.nextLine();
+        System.out.println(dorsal + <span class="str">&quot; - &quot;</span> + nombre);
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Rectangulo.java</div><pre><code><span class="key">import</span> java.io.BufferedReader;
+<span class="key">import</span> java.io.InputStreamReader;
+<span class="key">import</span> java.io.IOException;
+
+<span class="key">public</span> <span class="key">class</span> Rectangulo {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) <span class="key">throws</span> IOException {
+        BufferedReader teclado = <span class="key">new</span> BufferedReader(<span class="key">new</span> InputStreamReader(System.in));
+        <span class="key">double</span> base = Double.parseDouble(teclado.readLine());
+        <span class="key">double</span> altura = Double.parseDouble(teclado.readLine());
+        System.out.println(base * altura + <span class="str">&quot; &quot;</span> + 2 * (base + altura));
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t05"><small>JAVA &nbsp; / &nbsp; 05</small><h2>Salida, formato y color</h2><p>Quieres imprimir un ticket con los precios alineados. Concatenar espacios a mano funciona hasta que cambia la longitud del producto. Vamos a reservar un ancho mínimo para cada columna.</p><div class="code"><div class="cap">ejemplos/Ticket.java</div><pre><code><span class="key">import</span> java.util.Locale;
+
+<span class="key">public</span> <span class="key">class</span> Ticket {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.print(<span class="str">&quot;Caja &quot;</span>);
+        System.out.println(3);
+        System.out.printf(Locale.US, <span class="str">&quot;%-12s %3d %7.2f €%n&quot;</span>, <span class="str">&quot;Agua&quot;</span>, 2, 2.5);
+        System.out.printf(Locale.US, <span class="str">&quot;%-12s %3d %7.2f €%n&quot;</span>, <span class="str">&quot;Bocadillo&quot;</span>, 1, 3.0);
+        System.out.printf(<span class="str">&quot;Descuento %d%%%n&quot;</span>, 10);
+    }
+}</code></pre></div><div class="code"><div class="cap">Consola</div><pre><code>Caja 3
+Agua           2    2.50 €
+Bocadillo      1    3.00 €
+Descuento 10%</code></pre></div><p><code>print</code> deja el cursor al final del texto. <code>println</code> añade un salto de línea y se escribe con ele minúscula. <code>printf</code> utiliza una plantilla. Cada marcador de dato se corresponde, en orden, con un argumento. El formato cambia la presentación y conserva el valor original.</p><div class="tbl"><table><tr><th>Marcador</th><th>Efecto</th></tr><tr><td>%s, %d, %f</td><td>Texto, entero decimal, número de coma flotante</td></tr><tr><td>%c, %b</td><td>Carácter, booleano</td></tr><tr><td>%-12s</td><td>Texto a la izquierda en al menos 12 posiciones</td></tr><tr><td>%03d</td><td>Entero de al menos tres posiciones con ceros a la izquierda</td></tr><tr><td>%7.2f</td><td>Ancho mínimo 7, con dos decimales redondeados</td></tr><tr><td>%n, %%</td><td>Salto de línea de la plataforma, signo de porcentaje</td></tr></table></div><p>Prueba a pasar el entero <code>2</code> a <code>%.2f</code>. Se produce un error de formato. Usa <code>2.0</code> o una conversión a <code>double</code>. Si el texto es más largo que el ancho reservado, la columna crece.</p><h3>Caracteres especiales y Unicode</h3><div class="code"><div class="cap">ejemplos/Simbolos.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Simbolos {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.println(<span class="str">&quot;Nombre\tPuntos\nAna\t8&quot;</span>);
+        System.out.println(<span class="str">&quot;Dijo \&quot;hola\&quot; en C:\\curso&quot;</span>);
+        System.out.println(<span class="str">&quot;✓ \u2713  │ ┌─┐  π  ñ  €&quot;</span>);
+    }
+}</code></pre></div><p><code>\n</code> cambia de línea, <code>\t</code> tabula, <code>\&quot;</code> inserta comillas y <code>\\</code> una barra inversa. Unicode identifica caracteres. UTF-8 es una forma de codificarlos en bytes. El símbolo ✓ se puede escribir directamente o con su escape Unicode. Algunos símbolos, como muchos emojis, necesitan dos unidades <code>char</code>. Si ves cuadrados, revisa la fuente de la terminal. Si ves letras extrañas, revisa la codificación.</p><h3>Secuencias ANSI</h3><div class="code"><div class="cap">ejemplos/Avisos.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Avisos {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">final</span> <span class="key">String</span> ESC = <span class="str">&quot;\u001B[&quot;</span>;
+        <span class="key">final</span> <span class="key">String</span> RESET = ESC + <span class="str">&quot;0m&quot;</span>;
+        System.out.println(ESC + <span class="str">&quot;1;32m✓ Correcto&quot;</span> + RESET);
+        System.out.println(ESC + <span class="str">&quot;3;33mRevisa la entrada&quot;</span> + RESET);
+        System.out.println(ESC + <span class="str">&quot;97;41m ERROR &quot;</span> + RESET);
+        System.out.println(ESC + <span class="str">&quot;38;2;40;160;210mAzul RGB&quot;</span> + RESET);
+        System.out.println(<span class="str">&quot;Texto normal&quot;</span>);
+    }
+}</code></pre></div><p>Cada secuencia empieza con el carácter de escape y un corchete, combina códigos separados por punto y coma y termina en <code>m</code>. El estado permanece hasta cambiarlo. Restablécelo incluso si termina la línea.</p><div class="tbl"><table><tr><th>Estilo</th><th>Código</th></tr><tr><td>Normal, negrita o intensidad alta, cursiva, subrayado</td><td>0, 1, 3, 4</td></tr><tr><td>Negro, rojo, verde, amarillo</td><td>30, 31, 32, 33</td></tr><tr><td>Azul, magenta, cian, blanco</td><td>34, 35, 36, 37</td></tr><tr><td>Fondos en el mismo orden</td><td>40 a 47</td></tr><tr><td>Texto brillante y fondos brillantes</td><td>90 a 97 y 100 a 107</td></tr></table></div><p>El ejemplo RGB usa rojo 40, verde 160 y azul 210, cada componente entre 0 y 255. Algunas consolas ignoran la cursiva o muestran los códigos literalmente. Prueba en una terminal compatible y conserva siempre un aviso legible sin color.</p><h3>Ahora te toca</h3><p><strong>1. Reloj</strong> · Muestra las 7 horas y 5 minutos como 07:05 con printf y dos enteros.</p><p><strong>2. Resultado</strong> · Muestra «Nota 8.50» en negrita y cian con dos decimales. La línea siguiente debe decir «Fin» con estilo normal.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Reloj.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Reloj {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span> horas = 7, minutos = 5;
+        System.out.printf(<span class="str">&quot;%02d:%02d%n&quot;</span>, horas, minutos);
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Resultado.java</div><pre><code><span class="key">import</span> java.util.Locale;
+
+<span class="key">public</span> <span class="key">class</span> Resultado {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        System.out.printf(Locale.US, <span class="str">&quot;\u001B[1;36mNota %.2f\u001B[0m%n&quot;</span>, 8.5);
+        System.out.println(<span class="str">&quot;Fin&quot;</span>);
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t06"><small>JAVA &nbsp; / &nbsp; 06</small><h2>Elegir un camino</h2><p>Un programa recibe una nota entera. Antes de decidir si está aprobada, descarta los valores imposibles. Si compruebas primero si es mayor o igual que cinco, ¿qué sucede con el 12?</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="206" viewBox="0 0 744 206"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><rect x="19.0" y="20" width="202" height="48" rx="9" fill="#e4ecfc"/><text x="120" y="50" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">¿Entre 0 y 10?</text><rect x="271.0" y="20" width="202" height="48" rx="9" fill="#e4ecfc"/><text x="372" y="50" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">¿Al menos 5?</text><rect x="523.0" y="20" width="202" height="48" rx="9" fill="#d9f4ed"/><text x="624" y="50" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Aprobado</text><rect x="19.0" y="134" width="202" height="48" rx="9" fill="#ffeed6"/><text x="120" y="164" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Fuera de rango</text><path d="M120 68 V129" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="142" y="105" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">No</text><path d="M221 44 h44" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="245" y="34" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Sí</text><rect x="271.0" y="134" width="202" height="48" rx="9" fill="#ffeed6"/><text x="372" y="164" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Suspenso</text><path d="M372 68 V129" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="394" y="105" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">No</text><path d="M473 44 h44" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="497" y="34" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Sí</text></svg></figure><div class="code"><div class="cap">ejemplos/Calificacion.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Calificacion {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> nota = teclado.nextInt();
+        <span class="key">if</span> (nota &lt; 0 || nota &gt; 10) {
+            System.out.println(<span class="str">&quot;Fuera de rango&quot;</span>);
+        } <span class="key">else</span> <span class="key">if</span> (nota &gt;= 5) {
+            System.out.println(<span class="str">&quot;Aprobado&quot;</span>);
+        } <span class="key">else</span> {
+            System.out.println(<span class="str">&quot;Suspenso&quot;</span>);
+        }
+    }
+}</code></pre></div><p>Un <code>if</code> ejecuta su bloque cuando la condición es verdadera. <code>else</code> cubre el camino alternativo y es opcional. En una cadena de <code>else if</code> se ejecuta la primera rama que encaja. Dos <code>if</code> independientes pueden ejecutar ambos bloques. Usa llaves aunque solo haya una instrucción. Un punto y coma justo detrás del paréntesis del <code>if</code> puede dejar el cuerpo vacío.</p><div class="tbl"><table><tr><th>Prueba</th><th>Primera condición</th><th>Segunda condición</th><th>Salida</th></tr><tr><td>-1 o 11</td><td>Verdadera</td><td>Se omite</td><td>Fuera de rango</td></tr><tr><td>0 o 4</td><td>Falsa</td><td>Falsa</td><td>Suspenso</td></tr><tr><td>5 o 10</td><td>Falsa</td><td>Verdadera</td><td>Aprobado</td></tr></table></div><h3>Igualdad de textos y menús</h3><div class="code"><div class="cap">ejemplos/Menu.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Menu {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">String</span> opcion = teclado.nextLine().trim();
+        <span class="key">if</span> (opcion.equalsIgnoreCase(<span class="str">&quot;ayuda&quot;</span>)) {
+            System.out.println(<span class="str">&quot;A para alta, B para baja&quot;</span>);
+        } <span class="key">else</span> {
+            <span class="key">switch</span> (opcion) {
+                <span class="key">case</span> <span class="str">&quot;A&quot;</span>:
+                    System.out.println(<span class="str">&quot;Alta&quot;</span>);
+                    <span class="key">break</span>;
+                <span class="key">case</span> <span class="str">&quot;B&quot;</span>:
+                    System.out.println(<span class="str">&quot;Baja&quot;</span>);
+                    <span class="key">break</span>;
+                <span class="key">default</span>:
+                    System.out.println(<span class="str">&quot;Opción desconocida&quot;</span>);
+            }
+        }
+    }
+}</code></pre></div><p>Para comparar el contenido de cadenas usa <code>equals</code> o <code>equalsIgnoreCase</code> si quieres ignorar mayúsculas. Con cadenas, <code>==</code> comprueba si las referencias apuntan al mismo objeto. Para comparar dos enteros sí usamos <code>==</code>.</p><p><code>switch</code> sirve para alternativas concretas. En la forma clásica, <code>break</code> sale del selector. Elimina el primero y prueba «A». También se imprimirá «Baja». <code>default</code> recoge opciones sin coincidencia. Para intervalos suele ser más claro emplear <code>if</code>.</p><h3>Ahora te toca</h3><p><strong>1. Paridad</strong> · Lee un entero y clasifícalo como cero, par o impar. Prueba -3, 0 y 4. Recuerda que el resto de un impar negativo puede ser -1.</p><p><strong>2. Calculadora</strong> · Lee dos enteros y después un operador +, - o /. Usa switch. Controla el cero y las opciones desconocidas. Con 7 2 / debe salir 3.5.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Paridad.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Paridad {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> n = teclado.nextInt();
+        <span class="key">if</span> (n == 0) {
+            System.out.println(<span class="str">&quot;Cero&quot;</span>);
+        } <span class="key">else</span> <span class="key">if</span> (n % 2 == 0) {
+            System.out.println(<span class="str">&quot;Par&quot;</span>);
+        } <span class="key">else</span> {
+            System.out.println(<span class="str">&quot;Impar&quot;</span>);
+        }
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Calculadora.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Calculadora {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> a = teclado.nextInt(), b = teclado.nextInt();
+        <span class="key">String</span> op = teclado.next();
+        <span class="key">switch</span> (op) {
+            <span class="key">case</span> <span class="str">&quot;+&quot;</span>: System.out.println(a + b); <span class="key">break</span>;
+            <span class="key">case</span> <span class="str">&quot;-&quot;</span>: System.out.println(a - b); <span class="key">break</span>;
+            <span class="key">case</span> <span class="str">&quot;/&quot;</span>:
+                <span class="key">if</span> (b == 0) {
+                    System.out.println(<span class="str">&quot;Divisor cero&quot;</span>);
+                } <span class="key">else</span> {
+                    System.out.println((<span class="key">double</span>) a / b);
+                }
+                <span class="key">break</span>;
+            <span class="key">default</span>: System.out.println(<span class="str">&quot;Operador desconocido&quot;</span>);
+        }
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t07"><small>JAVA &nbsp; / &nbsp; 07</small><h2>Bucles y trazas</h2><p>Necesitas sumar las ventas de varios días. Si conoces el número de días puedes contar vueltas. Si el usuario decide cuándo terminar, necesitas una condición de salida. Llamamos <strong>iteración</strong> a cada vuelta.</p><h3>for cuando conocemos el recorrido</h3><div class="code"><div class="cap">ejemplos/Ventas.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Ventas {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span> suma = 0;
+        <span class="key">for</span> (<span class="key">int</span> i = 1; i &lt;= 5; i++) {
+            suma += i;
+            System.out.println(i + <span class="str">&quot; → &quot;</span> + suma);
+        }
+    }
+}</code></pre></div><p>La inicialización se ejecuta una vez. Antes de cada vuelta se comprueba la condición. Al terminar el cuerpo se actualiza <code>i</code> y se vuelve a comprobar. Aquí <code>i</code> es un contador y <code>suma</code> es un acumulador. Si declaras la suma dentro del cuerpo, la reinicias en cada vuelta.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="220" viewBox="0 0 744 220"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><rect x="21.0" y="31" width="138" height="48" rx="9" fill="#d9f4ed"/><text x="90" y="61" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">i = 1</text><rect x="205.0" y="31" width="138" height="48" rx="9" fill="#e4ecfc"/><text x="274" y="61" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">¿i ≤ 5?</text><rect x="389.0" y="31" width="138" height="48" rx="9" fill="#d9f4ed"/><text x="458" y="61" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">suma += i</text><rect x="573.0" y="31" width="138" height="48" rx="9" fill="#d9f4ed"/><text x="642" y="61" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">i++</text><path d="M159 55 h40" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><path d="M343 55 h40" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><path d="M527 55 h40" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="366" y="44" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Sí</text><rect x="205.0" y="153" width="138" height="48" rx="9" fill="#ffeed6"/><text x="274" y="183" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Fin</text><path d="M274 79 V148" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="295" y="119" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">No</text><path d="M642 79 V120 H384 V16 H274 V27" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/></svg></figure><div class="tbl"><table><tr><th>i</th><th>suma al entrar</th><th>suma al salir</th></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>3</td></tr><tr><td>3</td><td>3</td><td>6</td></tr><tr><td>4</td><td>6</td><td>10</td></tr><tr><td>5</td><td>10</td><td>15</td></tr><tr><td>6</td><td>No entra</td><td>15</td></tr></table></div><h3>while, break y continue</h3><div class="code"><div class="cap">ejemplos/Promedio.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Promedio {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> suma = 0, cantidad = 0;
+        <span class="key">while</span> (teclado.hasNextInt()) {
+            <span class="key">int</span> dato = teclado.nextInt();
+            <span class="key">if</span> (dato == 0) {
+                <span class="key">break</span>;
+            }
+            <span class="key">if</span> (dato &lt; 0) {
+                <span class="key">continue</span>;
+            }
+            suma += dato;
+            cantidad++;
+        }
+        <span class="key">if</span> (cantidad &gt; 0) {
+            System.out.println((<span class="key">double</span>) suma / cantidad);
+        } <span class="key">else</span> {
+            System.out.println(<span class="str">&quot;Sin datos&quot;</span>);
+        }
+    }
+}</code></pre></div><p>Escribe <code>4 -2 8 0</code>. El 4 suma y cuenta. El -2 activa <code>continue</code> y salta a la siguiente comprobación. El 8 eleva la suma a 12 y el contador a 2. El 0 actúa como <strong>centinela</strong> y <code>break</code> termina el bucle más cercano sin procesarlo. La media vale 6.0. Si solo introduces 0, se evita dividir entre cero.</p><p><code>while</code> puede ejecutar cero vueltas. Aquí <code>hasNextInt()</code> espera un dato y deja de repetir si llega texto o termina la entrada. En un <code>for</code>, <code>continue</code> pasa primero por la actualización. En un <code>while</code>, si dejas el incremento después de un <code>continue</code>, puedes quedarte atrapado en la misma vuelta.</p><h3>do-while cuando hay que preguntar al menos una vez</h3><div class="code"><div class="cap">ejemplos/Opcion.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Opcion {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> opcion;
+        <span class="key">do</span> {
+            System.out.print(<span class="str">&quot;Elige 1 o 2 &gt; &quot;</span>);
+            opcion = teclado.nextInt();
+        } <span class="key">while</span> (opcion != 1 &amp;&amp; opcion != 2);
+        System.out.println(<span class="str">&quot;Elegida &quot;</span> + opcion);
+    }
+}</code></pre></div><p>Aquí el punto y coma final sí es necesario. El bucle repite mientras la opción sea distinta de las dos válidas. Sustituye mentalmente <code>&amp;&amp;</code> por <code>||</code>. Incluso para 1 sería cierto que es distinto de 2, así que nunca terminaría.</p><h3>Ahora te toca</h3><p><strong>1. Multiplos</strong> · Recorre del 1 al 20 con for. Omite múltiplos de 3 con continue y termina al llegar a 11 con break. Deben aparecer 1 2 4 5 7 8 10.</p><p><strong>2. Triangulo</strong> · Lee una altura positiva y dibuja filas de asteriscos desde uno hasta esa altura. Con 3 deben salir tres filas de longitudes 1, 2 y 3. Usa un bucle para las filas y otro para los símbolos.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Multiplos.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Multiplos {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">for</span> (<span class="key">int</span> i = 1; i &lt;= 20; i++) {
+            <span class="key">if</span> (i == 11) <span class="key">break</span>;
+            <span class="key">if</span> (i % 3 == 0) <span class="key">continue</span>;
+            System.out.print(i + <span class="str">&quot; &quot;</span>);
+        }
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Triangulo.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Triangulo {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span> altura = teclado.nextInt();
+        <span class="key">for</span> (<span class="key">int</span> fila = 1; fila &lt;= altura; fila++) {
+            <span class="key">for</span> (<span class="key">int</span> col = 1; col &lt;= fila; col++) {
+                System.out.print(<span class="str">&quot;*&quot;</span>);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t08"><small>JAVA &nbsp; / &nbsp; 08</small><h2>Recuperarse de una entrada incorrecta</h2><p>Prueba el programa anterior con la palabra «tres». Java interrumpe la lectura al detectar que el dato no tiene el formato esperado. Una <strong>excepción</strong> permite transferir el control a un bloque que sepa gestionar ese fallo.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="206" viewBox="0 0 744 206"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><rect x="19.0" y="20" width="202" height="48" rx="9" fill="#e4ecfc"/><text x="120" y="50" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">¿Se pudo convertir?</text><rect x="271.0" y="20" width="202" height="48" rx="9" fill="#e4ecfc"/><text x="372" y="50" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">¿Está en rango?</text><rect x="523.0" y="20" width="202" height="48" rx="9" fill="#d9f4ed"/><text x="624" y="50" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Usar dato</text><rect x="19.0" y="134" width="202" height="48" rx="9" fill="#ffeed6"/><text x="120" y="164" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">catch y repetir</text><path d="M120 68 V129" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="142" y="105" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">No</text><path d="M221 44 h44" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="245" y="34" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Sí</text><rect x="271.0" y="134" width="202" height="48" rx="9" fill="#ffeed6"/><text x="372" y="164" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Avisar y repetir</text><path d="M372 68 V129" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="394" y="105" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">No</text><path d="M473 44 h44" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="497" y="34" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Sí</text></svg></figure><h3>Scanner y el dato que permanece pendiente</h3><div class="code"><div class="cap">ejemplos/NotaSegura.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+<span class="key">import</span> java.util.Locale;
+<span class="key">import</span> java.util.InputMismatchException;
+
+<span class="key">public</span> <span class="key">class</span> NotaSegura {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        teclado.useLocale(Locale.US);
+        <span class="key">while</span> (<span class="key">true</span>) {
+            System.out.print(<span class="str">&quot;Nota de 0 a 10 (punto decimal) &gt; &quot;</span>);
+            <span class="key">if</span> (!teclado.hasNext()) <span class="key">break</span>;
+            <span class="key">try</span> {
+                <span class="key">double</span> nota = teclado.nextDouble();
+                <span class="key">if</span> (nota &gt;= 0 &amp;&amp; nota &lt;= 10) {
+                    System.out.println(<span class="str">&quot;Aceptada &quot;</span> + nota);
+                    <span class="key">break</span>;
+                }
+                System.out.println(<span class="str">&quot;Fuera de rango&quot;</span>);
+            } <span class="key">catch</span> (InputMismatchException error) {
+                <span class="key">String</span> incorrecto = teclado.next();
+                System.out.println(<span class="str">&quot;No es un número válido &gt; &quot;</span> + incorrecto);
+            }
+        }
+    }
+}</code></pre></div><p>Si falla una instrucción del <code>try</code>, se omite lo que queda del bloque y se busca un <code>catch</code> compatible. Cuando <code>nextDouble()</code> falla, deja la palabra conflictiva pendiente. <code>next()</code> la consume. Sin esa línea el siguiente intento tropezaría con la misma palabra. Si quisieras descartar la línea entera usarías <code>nextLine()</code>.</p><div class="tbl"><table><tr><th>Entrada</th><th>¿Se convierte?</th><th>Acción</th></tr><tr><td>hola</td><td>No</td><td>Capturar y consumir la palabra</td></tr><tr><td>12</td><td>Sí</td><td>Avisar del rango</td></tr><tr><td>7.5</td><td>Sí</td><td>Mostrar y salir</td></tr></table></div><h3>readLine e Integer.parseInt</h3><div class="code"><div class="cap">ejemplos/EdadSegura.java</div><pre><code><span class="key">import</span> java.io.BufferedReader;
+<span class="key">import</span> java.io.InputStreamReader;
+<span class="key">import</span> java.io.IOException;
+
+<span class="key">public</span> <span class="key">class</span> EdadSegura {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        BufferedReader teclado = <span class="key">new</span> BufferedReader(<span class="key">new</span> InputStreamReader(System.in));
+        <span class="key">while</span> (<span class="key">true</span>) {
+            <span class="key">try</span> {
+                System.out.print(<span class="str">&quot;Edad de 0 a 120 &gt; &quot;</span>);
+                <span class="key">String</span> linea = teclado.readLine();
+                <span class="key">if</span> (linea == <span class="key">null</span>) <span class="key">break</span>;
+                <span class="key">int</span> edad = Integer.parseInt(linea.trim());
+                <span class="key">if</span> (edad &gt;= 0 &amp;&amp; edad &lt;= 120) {
+                    System.out.println(<span class="str">&quot;Edad &quot;</span> + edad);
+                    <span class="key">break</span>;
+                }
+                System.out.println(<span class="str">&quot;Fuera de rango&quot;</span>);
+            } <span class="key">catch</span> (NumberFormatException error) {
+                System.out.println(<span class="str">&quot;Escribe un entero&quot;</span>);
+            } <span class="key">catch</span> (IOException error) {
+                System.out.println(<span class="str">&quot;No se pudo leer la entrada&quot;</span>);
+                <span class="key">break</span>;
+            }
+        }
+    }
+}</code></pre></div><p>Separar la lectura y la conversión permite comprobar el fin de entrada. Si sabes que hay línea, puedes escribir <code>Integer.parseInt(teclado.readLine())</code>. Cuando falla la conversión, el lector ya consumió la línea. Leer de nuevo dentro del <code>catch</code> descartaría el intento siguiente.</p><aside>Un número demasiado grande para <code>int</code> también falla al convertirlo. Un entero válido como 150 se convierte correctamente y lo rechaza el <code>if</code>. Captura el fallo específico y explica qué se espera del siguiente intento.</aside><h3>Ahora te toca</h3><p><strong>1. Dado</strong> · Con Scanner, insiste hasta leer un entero de 1 a 6. Prueba «seis», 7 y 6. Los dos primeros intentos deben producir avisos diferentes.</p><p><strong>2. SumaValida</strong> · Con readLine, suma tres enteros válidos. Las líneas erróneas no cuentan. Prueba 2, una línea vacía, x, 3 y 4. Debe salir 9.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Dado.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+<span class="key">import</span> java.util.InputMismatchException;
+
+<span class="key">public</span> <span class="key">class</span> Dado {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">while</span> (teclado.hasNext()) {
+            <span class="key">try</span> {
+                <span class="key">int</span> n = teclado.nextInt();
+                <span class="key">if</span> (n &gt;= 1 &amp;&amp; n &lt;= 6) {
+                    System.out.println(<span class="str">&quot;Cara &quot;</span> + n);
+                    <span class="key">break</span>;
+                }
+                System.out.println(<span class="str">&quot;Solo de 1 a 6&quot;</span>);
+            } <span class="key">catch</span> (InputMismatchException error) {
+                teclado.next();
+                System.out.println(<span class="str">&quot;Se espera un entero&quot;</span>);
+            }
+        }
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/SumaValida.java</div><pre><code><span class="key">import</span> java.io.BufferedReader;
+<span class="key">import</span> java.io.InputStreamReader;
+<span class="key">import</span> java.io.IOException;
+
+<span class="key">public</span> <span class="key">class</span> SumaValida {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        BufferedReader teclado = <span class="key">new</span> BufferedReader(<span class="key">new</span> InputStreamReader(System.in));
+        <span class="key">int</span> cantidad = 0;
+        <span class="key">long</span> suma = 0;
+        <span class="key">while</span> (cantidad &lt; 3) {
+            <span class="key">try</span> {
+                <span class="key">String</span> s = teclado.readLine();
+                <span class="key">if</span> (s == <span class="key">null</span>) <span class="key">break</span>;
+                suma += Integer.parseInt(s.trim());
+                cantidad++;
+            } <span class="key">catch</span> (NumberFormatException error) {
+                System.out.println(<span class="str">&quot;Repite el entero&quot;</span>);
+            } <span class="key">catch</span> (IOException error) {
+                System.out.println(<span class="str">&quot;Error de lectura&quot;</span>);
+                <span class="key">break</span>;
+            }
+        }
+        <span class="key">if</span> (cantidad == 3) System.out.println(<span class="str">&quot;Suma &quot;</span> + suma);
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t09"><small>JAVA &nbsp; / &nbsp; 09</small><h2>Arrays y matrices</h2><p>Para calcular una media basta con acumular. Para indicar después qué notas superan esa media necesitas volver a consultar cada dato. Un <strong>array</strong> agrupa valores del mismo tipo en posiciones numeradas. Su longitud queda fijada al crearlo.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="115" viewBox="0 0 744 115"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><text x="180" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Índice 0</text><rect x="124.0" y="46" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="180" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">8</text><text x="305" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Índice 1</text><rect x="249.0" y="46" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="305" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">4</text><text x="430" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Índice 2</text><rect x="374.0" y="46" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="430" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">9</text><text x="555" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Índice 3</text><rect x="499.0" y="46" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="555" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">7</text></svg></figure><p><code>int[] notas = new int[4];</code> crea cuatro posiciones inicialmente a cero. <code>notas[1] = 4;</code> cambia la segunda. Los valores iniciales son cero para números, <code>false</code> para booleanos y <code>null</code> para referencias como String. Si ya conoces los datos, usa la lista entre llaves.</p><div class="code"><div class="cap">ejemplos/Notas.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Notas {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[] notas = {8, 4, 9, 7};
+        <span class="key">int</span> suma = 0;
+        <span class="key">for</span> (<span class="key">int</span> i = 0; i &lt; notas.length; i++) {
+            suma += notas[i];
+        }
+        <span class="key">double</span> media = (<span class="key">double</span>) suma / notas.length;
+        System.out.println(<span class="str">&quot;Media &quot;</span> + media);
+        <span class="key">for</span> (<span class="key">int</span> i = 0; i &lt; notas.length; i++) {
+            <span class="key">if</span> (notas[i] &gt; media) {
+                System.out.println(<span class="str">&quot;Índice &quot;</span> + i + <span class="str">&quot; → &quot;</span> + notas[i]);
+            }
+        }
+    }
+}</code></pre></div><p>El primer recorrido obtiene 28. El segundo compara cada valor con 7.0. Solo se imprimen las notas de los índices 0 y 2. El último índice válido es <code>length - 1</code>. Usar <code>&lt;= notas.length</code> provocaría <code>ArrayIndexOutOfBoundsException</code>. Antes de calcular una media con un array de longitud variable, comprueba que no esté vacío.</p><h3>Buscar la primera coincidencia</h3><div class="code"><div class="cap">ejemplos/Busqueda.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+
+<span class="key">public</span> <span class="key">class</span> Busqueda {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span>[] numeros = {2, 7, 5, 7};
+        <span class="key">int</span> buscado = teclado.nextInt();
+        <span class="key">int</span> posicion = -1;
+        <span class="key">for</span> (<span class="key">int</span> i = 0; i &lt; numeros.length; i++) {
+            <span class="key">if</span> (numeros[i] == buscado) {
+                posicion = i;
+                <span class="key">break</span>;
+            }
+        }
+        System.out.println(<span class="str">&quot;Posición &quot;</span> + posicion);
+    }
+}</code></pre></div><p>El -1 indica ausencia porque nunca es un índice válido. Busca el 7 sin el <code>break</code> y obtendrás 3, la última coincidencia. Para recorrer valores sin necesitar sus índices también puedes escribir <code>for (int n : numeros) { System.out.println(n); }</code>.</p><h3>Dos dimensiones</h3><p>Imagina dos filas de butacas con tres columnas. Un 1 indica reserva y un 0 indica plaza libre. La posición <code>sala[1][0]</code> es la primera butaca de la segunda fila.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="175" viewBox="0 0 744 175"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><text x="235" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Columna 0</text><text x="120" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Fila 0</text><rect x="179.0" y="46" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="235" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">0</text><text x="360" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Columna 1</text><rect x="304.0" y="46" width="112" height="48" rx="9" fill="#ffeed6"/><text x="360" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">1</text><text x="485" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Columna 2</text><rect x="429.0" y="46" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="485" y="76" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">0</text><text x="120" y="134" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Fila 1</text><rect x="179.0" y="104" width="112" height="48" rx="9" fill="#ffeed6"/><text x="235" y="134" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">1</text><rect x="304.0" y="104" width="112" height="48" rx="9" fill="#ffeed6"/><text x="360" y="134" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">1</text><rect x="429.0" y="104" width="112" height="48" rx="9" fill="#d9f4ed"/><text x="485" y="134" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">0</text></svg></figure><div class="code"><div class="cap">ejemplos/Sala.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Sala {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[][] sala = {{0, 1, 0}, {1, 1, 0}};
+        <span class="key">int</span> libres = 0;
+        <span class="key">for</span> (<span class="key">int</span> f = 0; f &lt; sala.length; f++) {
+            <span class="key">for</span> (<span class="key">int</span> c = 0; c &lt; sala[f].length; c++) {
+                <span class="key">if</span> (sala[f][c] == 0) {
+                    libres++;
+                    System.out.print(<span class="str">&quot;· &quot;</span>);
+                } <span class="key">else</span> {
+                    System.out.print(<span class="str">&quot;X &quot;</span>);
+                }
+            }
+            System.out.println();
+        }
+        System.out.println(<span class="str">&quot;Libres &quot;</span> + libres);
+    }
+}</code></pre></div><div class="code"><div class="cap">Consola</div><pre><code>· X ·
+X X ·
+Libres 3</code></pre></div><p><code>new int[2][3]</code> crea dos filas de tres enteros. <code>sala.length</code> cuenta filas y <code>sala[f].length</code> cuenta columnas de la fila actual. El bucle interior vuelve a empezar en cero con cada fila. El salto de línea se hace cuando termina una fila completa. Prueba una matriz rectangular para descubrir si has intercambiado los límites.</p><h3>Ahora te toca</h3><p><strong>1. Maximo</strong> · Con los valores -8, -3, -9 y -3, muestra el máximo y su primer índice. Debe salir -3 en el índice 1. Piensa por qué empezar el máximo en 0 sería un error.</p><p><strong>2. Filas</strong> · Calcula por separado la suma de cada fila de la matriz {{1,2,3},{4,5,6}}. Deben salir 6 y 15. Decide dónde reiniciar el acumulador.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Maximo.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Maximo {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[] datos = {-8, -3, -9, -3};
+        <span class="key">int</span> mejor = 0;
+        <span class="key">for</span> (<span class="key">int</span> i = 1; i &lt; datos.length; i++) {
+            <span class="key">if</span> (datos[i] &gt; datos[mejor]) mejor = i;
+        }
+        System.out.println(datos[mejor] + <span class="str">&quot; en &quot;</span> + mejor);
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Filas.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Filas {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[][] m = {{1, 2, 3}, {4, 5, 6}};
+        <span class="key">for</span> (<span class="key">int</span> f = 0; f &lt; m.length; f++) {
+            <span class="key">int</span> suma = 0;
+            <span class="key">for</span> (<span class="key">int</span> c = 0; c &lt; m[f].length; c++) {
+                suma += m[f][c];
+            }
+            System.out.println(suma);
+        }
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t10"><small>JAVA &nbsp; / &nbsp; 10</small><h2>Funciones estáticas y bibliotecas</h2><p>Al revisar un programa largo, intenta nombrar cada tarea con un verbo. Leer una opción, calcular una media y mostrar un resultado son tareas que puedes aislar y probar. En Java las funciones que escribimos dentro de una clase se llaman métodos. Todos los nuestros serán <code>static</code>.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="744" height="118" viewBox="0 0 744 118"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#36726e"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#f6f9fc"/><text x="126" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Llamada</text><rect x="24.5" y="48" width="203" height="48" rx="9" fill="#d9f4ed"/><text x="126" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">media(7, 8)</text><path d="M228 72 h37" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="372" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Parámetros</text><rect x="270.5" y="48" width="203" height="48" rx="9" fill="#e4ecfc"/><text x="372" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">a = 7 y b = 8</text><path d="M474 72 h37" stroke="#36726e" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="618" y="30" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">Retorno</text><rect x="516.5" y="48" width="203" height="48" rx="9" fill="#d9f4ed"/><text x="618" y="78" text-anchor="middle" fill="#133049" font-size="17" font-family="Arial,sans-serif">7.5</text></svg></figure><div class="code"><div class="cap">ejemplos/Funciones.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Funciones {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">double</span> resultado = media(7, 8);
+        mostrar(resultado);
+    }
+
+    <span class="key">static</span> <span class="key">double</span> media(<span class="key">int</span> a, <span class="key">int</span> b) {
+        <span class="key">return</span> (a + (<span class="key">double</span>) b) / 2;
+    }
+
+    <span class="key">static</span> <span class="key">void</span> mostrar(<span class="key">double</span> valor) {
+        System.out.println(<span class="str">&quot;Media &quot;</span> + valor);
+    }
+}</code></pre></div><p>Lee primero el <code>main</code>. Al llamar a <code>media</code>, los argumentos 7 y 8 se copian en los parámetros locales <code>a</code> y <code>b</code>. La ejecución pasa a la función. <code>return</code> termina esa llamada y devuelve un valor del tipo indicado en la cabecera. La ejecución continúa en el punto de llamada y se guarda 7.5 en <code>resultado</code>.</p><p><code>mostrar</code> recibe un valor, lo imprime y termina. <code>void</code> indica que no devuelve ningún valor. No puedes asignar su llamada a una variable. Escribe cada función dentro de las llaves de la clase y fuera de las de <code>main</code>. El orden de las definiciones no cambia el punto de entrada.</p><h3>¿Qué puede cambiar una función?</h3><div class="code"><div class="cap">ejemplos/Cambios.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Cambios {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span> numero = 4;
+        <span class="key">int</span>[] datos = {4};
+        cambiar(numero, datos);
+        System.out.println(numero + <span class="str">&quot; &quot;</span> + datos[0]);
+    }
+
+    <span class="key">static</span> <span class="key">void</span> cambiar(<span class="key">int</span> n, <span class="key">int</span>[] valores) {
+        n++;
+        valores[0]++;
+    }
+}</code></pre></div><p>Java pasa los argumentos por valor. Para el entero se copia el 4 y modificar la copia deja intacto <code>numero</code>. Para el array se copia la referencia. Ambas referencias permiten llegar al mismo array, por eso cambia la casilla. Reasignar el parámetro a otro array solo cambiaría la copia de la referencia. Por la misma razón, <code>int[] copia = datos;</code> comparte el array. Para copiar sus elementos enteros puedes usar <code>datos.clone()</code>.</p><h3>Una biblioteca en otro fichero</h3><p>En la carpeta <code>biblioteca</code> crea dos subcarpetas, <code>utilidades</code> y <code>app</code>. Cada declaración <code>package</code> identifica el paquete del fichero. La clase y el método que utilizamos desde otro paquete deben ser accesibles. Aquí ambos son <code>public</code>.</p><div class="code"><div class="cap">biblioteca/utilidades/Estadistica.java</div><pre><code><span class="key">package</span> utilidades;
+
+<span class="key">public</span> <span class="key">class</span> Estadistica {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">int</span> contarDesde(<span class="key">int</span>[] datos, <span class="key">int</span> limite) {
+        <span class="key">int</span> total = 0;
+        <span class="key">for</span> (<span class="key">int</span> n : datos) {
+            <span class="key">if</span> (n &gt;= limite) total++;
+        }
+        <span class="key">return</span> total;
+    }
+}</code></pre></div><div class="code"><div class="cap">biblioteca/app/Informe.java</div><pre><code><span class="key">package</span> app;
+
+<span class="key">import</span> utilidades.Estadistica;
+<span class="key">import</span> <span class="key">static</span> utilidades.Estadistica.contarDesde;
+
+<span class="key">public</span> <span class="key">class</span> Informe {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[] notas = {4, 5, 7, 9};
+        System.out.println(Estadistica.contarDesde(notas, 5));
+        System.out.println(contarDesde(notas, 7));
+    }
+}</code></pre></div><p>El primer <code>import</code> permite usar el nombre corto de la clase. El segundo permite llamar directamente al método estático. Los mostramos juntos para comparar las dos llamadas. En tus ejercicios puedes elegir una sola forma. Con <code>import java.util.Scanner;</code> también acortabas un nombre. <code>String</code>, <code>Integer</code> y <code>System</code> pertenecen a <code>java.lang</code>, disponible automáticamente.</p><p>Desde la carpeta <code>biblioteca</code>, ejecuta lo siguiente. El parámetro <code>-d</code> indica dónde guardar los archivos compilados. <code>-cp</code> dice a Java dónde buscarlos. En un IDE usa <code>biblioteca</code> como raíz de código fuente.</p><div class="code"><div class="cap">Terminal</div><pre><code>javac -encoding UTF-8 -d bin utilidades/Estadistica.java app/Informe.java
+java -cp bin app.Informe</code></pre></div><p>Deben aparecer 3 y 2, en líneas distintas. Cambia el límite a 10 y comprueba que devuelve 0. Si aparece «package ... does not exist», comprueba desde qué carpeta compilas y si coincide el nombre del paquete con la ruta.</p><h3>Ahora te toca</h3><p><strong>1. Contador</strong> · Escribe una función estática que devuelva cuántos pares hay en un array. Con 0, 3, -2 y 8 debe devolver 3. Con un array vacío, 0.</p><p><strong>2. Reserva</strong> · Escribe una función que reciba una matriz de butacas, fila y columna desde cero. Devuelve false si la posición no existe o está ocupada. Si está libre, resérvala y devuelve true. Prueba dos veces la misma plaza y después una fila negativa.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/Contador.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Contador {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[] datos = {0, 3, -2, 8};
+        System.out.println(contarPares(datos));
+        System.out.println(contarPares(<span class="key">new</span> <span class="key">int</span>[0]));
+    }
+
+    <span class="key">static</span> <span class="key">int</span> contarPares(<span class="key">int</span>[] datos) {
+        <span class="key">int</span> total = 0;
+        <span class="key">for</span> (<span class="key">int</span> n : datos) {
+            <span class="key">if</span> (n % 2 == 0) total++;
+        }
+        <span class="key">return</span> total;
+    }
+}</code></pre></div><div class="code"><div class="cap">soluciones/Reserva.java</div><pre><code><span class="key">public</span> <span class="key">class</span> Reserva {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        <span class="key">int</span>[][] sala = <span class="key">new</span> <span class="key">int</span>[2][3];
+        System.out.println(reservar(sala, 0, 2));
+        System.out.println(reservar(sala, 0, 2));
+        System.out.println(reservar(sala, -1, 0));
+    }
+
+    <span class="key">static</span> <span class="key">boolean</span> reservar(<span class="key">int</span>[][] sala, <span class="key">int</span> f, <span class="key">int</span> c) {
+        <span class="key">if</span> (f &lt; 0 || f &gt;= sala.length) <span class="key">return</span> <span class="key">false</span>;
+        <span class="key">if</span> (c &lt; 0 || c &gt;= sala[f].length) <span class="key">return</span> <span class="key">false</span>;
+        <span class="key">if</span> (sala[f][c] != 0) <span class="key">return</span> <span class="key">false</span>;
+        sala[f][c] = 1;
+        <span class="key">return</span> <span class="key">true</span>;
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section><section id="t11"><small>JAVA &nbsp; / &nbsp; 11</small><h2>Reto final · Las últimas plazas</h2><p>Programa una partida contra el ordenador. En una sala de 3 filas por 4 columnas se han liberado doce plazas. Tú marcas una plaza libre con X y el ordenador otra con O. Gana quien complete una fila horizontal de cuatro marcas propias. Si se agotan las plazas sin ganador, hay empate. Las columnas y diagonales no cuentan.</p><h3>Construye el programa por etapas</h3><p><strong>1. Dibuja la sala.</strong> Usa una matriz de enteros. El 0 representa una plaza libre, el 1 al jugador y el 2 al ordenador. Muestra números de fila y columna desde 1. Comprueba el dibujo con dos marcas colocadas a mano.</p><p><strong>2. Lee una jugada.</strong> Pide primero la fila y después la columna. Admite solo enteros en rango y convierte cada coordenada a índice restando uno. Si se repite una plaza, vuelve a pedir ambas coordenadas sin perder el turno.</p><p><strong>3. Comprueba el resultado.</strong> Tras cada marca revisa si se ha completado una fila. Después comprueba el empate. Prueba la victoria con una fila preparada antes de añadir la jugada aleatoria.</p><p><strong>4. Añade el rival.</strong> Cuenta huecos, elige al azar un número entre 0 y el número de huecos menos uno y recorre las plazas libres hasta llegar a la elegida. Así el ordenador siempre encuentra una si existe. Usa <code>(int) (Math.random() * libres)</code>. Los paréntesis importan porque <code>Math.random()</code> produce un decimal desde 0 incluido hasta 1 excluido.</p><p><strong>5. Integra los turnos.</strong> Empieza la persona. Tras una jugada válida imprime el tablero, comprueba el final y cambia de turno solo si continúa la partida. Separa lectura, dibujo, turno automático y victoria en funciones.</p><div class="code"><div class="cap">Consola</div><pre><code>  1 2 3 4
+1 · · · ·
+2 · · · ·
+3 · · · ·
+Fila &gt; 2
+Columna &gt; 3
+  1 2 3 4
+1 · · · ·
+2 · · X ·
+3 · · · ·
+Turno del ordenador
+  1 2 3 4
+1 O · · ·
+2 · · X ·
+3 · · · ·</code></pre></div><h3>Pruebas antes de mirar la solución</h3><div class="tbl"><table><tr><th>Situación</th><th>Resultado esperado</th></tr><tr><td>Escribes hola, después 0 y después 3 como fila</td><td>Dos avisos y se acepta la fila 3</td></tr><tr><td>Eliges una plaza marcada</td><td>Se repite el turno de la persona</td></tr><tr><td>Solo queda libre la esquina inferior derecha</td><td>El ordenador ocupa esa plaza si le toca</td></tr><tr><td>Una fila X X X X u O O O O</td><td>Gana el jugador correspondiente</td></tr><tr><td>Tres filas llenas X O X O / O X O X / X O X O</td><td>Empate</td></tr><tr><td>La última jugada completa una fila</td><td>La victoria tiene prioridad</td></tr></table></div><aside>Intenta resolverlo en 90 minutos. Si te atascas, comprueba una función con datos fijos y vuelve después a la partida. Para explicar tu solución, señala dónde evitas sobrescribir una plaza y por qué el ordenador nunca recibe una sala llena.</aside><h3>Compara tu versión</h3><p><strong>1. UltimasPlazas</strong> · Solución completa del reto. Compara tus funciones con las de esta versión. Localiza el contador de huecos y explica por qué solo se reduce después de una jugada válida.</p><details>
+<summary>Ver soluciones y comparar</summary><div class="code"><div class="cap">soluciones/UltimasPlazas.java</div><pre><code><span class="key">import</span> java.util.Scanner;
+<span class="key">import</span> java.util.InputMismatchException;
+
+<span class="key">public</span> <span class="key">class</span> UltimasPlazas {
+    <span class="key">public</span> <span class="key">static</span> <span class="key">void</span> main(<span class="key">String</span>[] args) {
+        Scanner teclado = <span class="key">new</span> Scanner(System.in);
+        <span class="key">int</span>[][] sala = <span class="key">new</span> <span class="key">int</span>[3][4];
+        <span class="key">int</span> libres = sala.length * sala[0].length;
+        <span class="key">int</span> turno = 1;
+        dibujar(sala);
+        <span class="key">while</span> (libres &gt; 0) {
+            <span class="key">if</span> (turno == 1) {
+                <span class="key">int</span> f = leer(teclado, <span class="str">&quot;Fila&quot;</span>, sala.length);
+                <span class="key">if</span> (f &lt; 0) <span class="key">return</span>;
+                <span class="key">int</span> c = leer(teclado, <span class="str">&quot;Columna&quot;</span>, sala[f].length);
+                <span class="key">if</span> (c &lt; 0) <span class="key">return</span>;
+                <span class="key">if</span> (sala[f][c] != 0) {
+                    System.out.println(<span class="str">&quot;Plaza ocupada&quot;</span>);
+                    <span class="key">continue</span>;
+                }
+                sala[f][c] = 1;
+            } <span class="key">else</span> {
+                System.out.println(<span class="str">&quot;Turno del ordenador&quot;</span>);
+                jugar(sala, libres);
+            }
+            libres--;
+            dibujar(sala);
+            <span class="key">if</span> (gana(sala, turno)) {
+                <span class="key">if</span> (turno == 1) System.out.println(<span class="str">&quot;Has ganado&quot;</span>);
+                <span class="key">else</span> System.out.println(<span class="str">&quot;Gana el ordenador&quot;</span>);
+                <span class="key">return</span>;
+            }
+            turno = 3 - turno; <span class="comment">// 1 pasa a 2 y 2 pasa a 1.</span>
+        }
+        System.out.println(<span class="str">&quot;Empate&quot;</span>);
+    }
+
+    <span class="key">static</span> <span class="key">int</span> leer(Scanner teclado, <span class="key">String</span> nombre, <span class="key">int</span> max) {
+        <span class="key">while</span> (<span class="key">true</span>) {
+            System.out.print(nombre + <span class="str">&quot; &gt; &quot;</span>);
+            <span class="key">if</span> (!teclado.hasNext()) <span class="key">return</span> -1;
+            <span class="key">try</span> {
+                <span class="key">int</span> valor = teclado.nextInt();
+                <span class="key">if</span> (valor &gt;= 1 &amp;&amp; valor &lt;= max) <span class="key">return</span> valor - 1;
+                System.out.println(<span class="str">&quot;Elige de 1 a &quot;</span> + max);
+            } <span class="key">catch</span> (InputMismatchException error) {
+                teclado.next();
+                System.out.println(<span class="str">&quot;Escribe un entero&quot;</span>);
+            }
+        }
+    }
+
+    <span class="key">static</span> <span class="key">void</span> dibujar(<span class="key">int</span>[][] sala) {
+        <span class="key">char</span>[] marcas = {<span class="str">&#x27;·&#x27;</span>, <span class="str">&#x27;X&#x27;</span>, <span class="str">&#x27;O&#x27;</span>};
+        System.out.print(<span class="str">&quot;  &quot;</span>);
+        <span class="key">for</span> (<span class="key">int</span> c = 1; c &lt;= sala[0].length; c++) {
+            System.out.print(c + <span class="str">&quot; &quot;</span>);
+        }
+        System.out.println();
+        <span class="key">for</span> (<span class="key">int</span> f = 0; f &lt; sala.length; f++) {
+            System.out.print((f + 1) + <span class="str">&quot; &quot;</span>);
+            <span class="key">for</span> (<span class="key">int</span> valor : sala[f]) System.out.print(marcas[valor] + <span class="str">&quot; &quot;</span>);
+            System.out.println();
+        }
+    }
+
+    <span class="key">static</span> <span class="key">void</span> jugar(<span class="key">int</span>[][] sala, <span class="key">int</span> libres) {
+        <span class="key">int</span> elegido = (<span class="key">int</span>) (Math.random() * libres);
+        <span class="key">for</span> (<span class="key">int</span> f = 0; f &lt; sala.length; f++) {
+            <span class="key">for</span> (<span class="key">int</span> c = 0; c &lt; sala[f].length; c++) {
+                <span class="key">if</span> (sala[f][c] != 0) <span class="key">continue</span>;
+                <span class="key">if</span> (elegido == 0) {
+                    sala[f][c] = 2;
+                    <span class="key">return</span>;
+                }
+                elegido--;
+            }
+        }
+    }
+
+    <span class="key">static</span> <span class="key">boolean</span> gana(<span class="key">int</span>[][] sala, <span class="key">int</span> jugador) {
+        <span class="key">for</span> (<span class="key">int</span>[] fila : sala) {
+            <span class="key">boolean</span> completa = <span class="key">true</span>;
+            <span class="key">for</span> (<span class="key">int</span> plaza : fila) {
+                <span class="key">if</span> (plaza != jugador) {
+                    completa = <span class="key">false</span>;
+                    <span class="key">break</span>;
+                }
+            }
+            <span class="key">if</span> (completa) <span class="key">return</span> <span class="key">true</span>;
+        }
+        <span class="key">return</span> <span class="key">false</span>;
+    }
+}</code></pre></div></details><a class="top" href="#inicio">↑ Volver al índice</a></section></main></html>

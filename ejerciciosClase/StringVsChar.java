@@ -1,3 +1,4 @@
+package ejerciciosClase;
 public class StringVsChar {
     public static void main(String[] args) {
         char letra1 = 'c'; // las variables de tipo char almacenan un único carácter entre comillas simples

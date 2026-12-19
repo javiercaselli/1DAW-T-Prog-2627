@@ -1,3 +1,4 @@
+package ejerciciosClase;
 public class T01E04Horario {
         public static void main(String[] args) {
         System.out.printf("%-7s%-7s%-7s%-7s%-7s%-7s\n", "", "L", "M", "X", "J", "V");

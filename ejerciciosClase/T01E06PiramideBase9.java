@@ -1,3 +1,4 @@
+package ejerciciosClase;
 public class T01E06PiramideBase9 {
     public static void main(String[] args) {
         System.out.printf("%5s\n", "*");

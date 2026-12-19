@@ -1,3 +1,4 @@
+package ejerciciosClase;
 public class ConversionesDeTipos {
     public static void main(String[] args) {
         int x = 2;

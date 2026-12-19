@@ -1,3 +1,4 @@
+package ejerciciosClase;
 public class T01E03ListadoPalabras {
     public static void main(String[] args) {
         System.out.printf("%-13s%s\n", "computer", "ordenador");
